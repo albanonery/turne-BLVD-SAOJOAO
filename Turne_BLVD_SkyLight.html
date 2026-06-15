@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turnê BLVD + Sky Light LED Mesh — Roteiro 19–26 Jun 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --navy: #1a2456;
+    --navy-dark: #111840;
+    --navy-light: #2a3570;
+    --blue: #3a7bd5;
+    --blue-light: #5b9cf6;
+    --sky: #00c6fb;
+    --accent: #f0c040;
+    --white: #ffffff;
+    --gray: #8892a4;
+    --gray-light: #f4f6fa;
+    --border: #e2e8f4;
+    --red: #e53e3e;
+    --green: #38a169;
+    --orange: #dd6b20;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-light);
+    color: #1a202c;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy-dark);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 52px 32px 44px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--sky);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  .header h1 {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .header h1 span {
+    color: var(--sky);
+  }
+
+  .header-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 10px;
+    font-weight: 400;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .meta-pill .icon { font-size: 15px; }
+
+  .header-bg {
+    position: absolute;
+    top: 0; right: 0;
+    width: 480px; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(58,123,213,0.12));
+    z-index: 1;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    padding: 14px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover { color: rgba(255,255,255,0.85); }
+  .nav-btn.active { color: var(--sky); border-bottom-color: var(--sky); }
+
+  /* MAIN */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ROTA */
+  .rota-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .rota-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rota-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--blue);
+  }
+
+  .rota-from { font-size: 11px; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+  .rota-to { font-size: 16px; font-weight: 700; color: var(--navy); margin: 4px 0 10px; }
+  .rota-km { font-size: 22px; font-weight: 800; color: var(--navy-dark); }
+  .rota-time { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .rota-via { font-size: 11px; color: var(--blue); margin-top: 8px; font-weight: 500; }
+
+  .rota-total {
+    background: var(--navy-dark);
+    color: white;
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .rota-total .label { font-size: 13px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+  .rota-total .val { font-size: 32px; font-weight: 900; color: var(--sky); }
+
+  /* DIAS */
+  .dias-timeline { position: relative; }
+
+  .dia-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .dia-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .dia-header:hover { background: rgba(58,123,213,0.03); }
+
+  .dia-number {
+    width: 44px; height: 44px;
+    background: var(--navy-dark);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .dia-info { flex: 1; }
+  .dia-date { font-size: 12px; color: var(--gray); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+  .dia-city { font-size: 20px; font-weight: 800; color: var(--navy-dark); line-height: 1.2; }
+  .dia-event { font-size: 13px; color: var(--blue); font-weight: 500; margin-top: 2px; }
+
+  .dia-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .badge-night { background: #edf2ff; color: #3a7bd5; }
+  .badge-day { background: #fffbea; color: #d69e2e; }
+  .badge-work { background: #f0fff4; color: #38a169; }
+
+  .dia-chevron { color: var(--gray); font-size: 18px; transition: transform 0.2s; }
+  .dia-card.open .dia-chevron { transform: rotate(180deg); }
+
+  .dia-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .dia-card.open .dia-body { display: block; }
+
+  .turno {
+    margin-top: 20px;
+  }
+
+  .turno-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray);
+    margin-bottom: 10px;
+  }
+
+  .turno-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .atividade {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .ativ-icon {
+    width: 26px; height: 26px;
+    background: var(--gray-light);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .ativ-icon.sky { background: #ebf4ff; }
+  .ativ-icon.blvd { background: #edf2ff; }
+  .ativ-icon.alert { background: #fff5f5; }
+
+  .ativ-text { font-size: 14px; color: #2d3748; line-height: 1.5; }
+  .ativ-text strong { color: var(--navy-dark); }
+
+  .info-box {
+    background: #fffbea;
+    border: 1px solid #fbd38d;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #744210;
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .info-box.blue {
+    background: #ebf8ff;
+    border-color: #90cdf4;
+    color: #2c5282;
+  }
+
+  /* OBSTÁCULOS */
+  .obst-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .obst-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+
+  .obst-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-dark);
+    margin-bottom: 12px;
+  }
+
+  .obst-icon {
+    font-size: 20px;
+  }
+
+  .obst-item {
+    font-size: 13px;
+    color: #4a5568;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+
+  .obst-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .obst-item strong { color: var(--navy-dark); }
+
+  .urgente {
+    background: #fff5f5;
+    border-color: #feb2b2;
+  }
+
+  .urgente .obst-title { color: var(--red); }
+
+  /* PAUTAS */
+  .pauta-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .pauta-tab {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pauta-tab:hover { border-color: var(--blue); color: var(--blue); }
+  .pauta-tab.active { background: var(--navy-dark); border-color: var(--navy-dark); color: white; }
+
+  .pauta-content { display: none; }
+  .pauta-content.active { display: block; }
+
+  .pauta-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+
+  .pauta-title-box {
+    background: var(--navy-dark);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .pauta-title-box span {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .ponto {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+
+  .ponto-num {
+    width: 28px; height: 28px;
+    background: var(--navy-dark);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ponto-text { font-size: 14px; color: #2d3748; line-height: 1.6; }
+  .ponto-text strong { color: var(--navy-dark); }
+
+  .chamada-box {
+    background: var(--gray-light);
+    border-left: 4px solid var(--blue);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 20px;
+  }
+
+  .chamada-box .label { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .chamada-box p { font-size: 14px; color: #2d3748; font-style: italic; line-height: 1.6; }
+
+  .gancho-box {
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 16px;
+  }
+
+  .gancho-box .label { font-size: 11px; font-weight: 700; color: #52c41a; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .gancho-box p { font-size: 13px; color: #2d3748; line-height: 1.5; }
+
+  /* CHECKLIST */
+  .check-section {
+    margin-bottom: 28px;
+  }
+
+  .check-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .check-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+
+  .check-tag {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .tag-urgent { background: #fff5f5; color: var(--red); }
+  .tag-normal { background: #ebf8ff; color: var(--blue); }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #2d3748;
+    line-height: 1.5;
+  }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .check-box.checked {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .check-item.done .check-text {
+    text-decoration: line-through;
+    color: var(--gray);
+  }
+
+  /* INDICADORES */
+  .ind-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .ind-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+  }
+
+  .ind-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--navy-dark);
+    line-height: 1;
+  }
+
+  .ind-label {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 6px;
+  }
+
+  .ind-meta {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* FINANCEIRO */
+  .fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .fin-table th {
+    background: var(--navy-dark);
+    color: white;
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .fin-table td {
+    padding: 13px 20px;
+    font-size: 14px;
+    color: #2d3748;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fin-table tr:last-child td {
+    border-bottom: none;
+    font-weight: 700;
+    color: var(--navy-dark);
+    background: var(--gray-light);
+  }
+
+  .fin-table tr:last-child td:last-child {
+    color: var(--blue);
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    margin-top: 40px;
+  }
+
+  .footer strong { color: rgba(255,255,255,0.7); }
+
+  /* PRINT */
+  @media print {
+    .nav { display: none; }
+    .section { display: block !important; }
+    .dia-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div class="header-tag">🗺️ Roteiro Estratégico — Confidencial</div>
+    <h1>TURNÊ <span>BLVD</span> + SKY LIGHT</h1>
+    <div class="header-sub">Pré-lançamento Boulevard · Almeida Carneiro &nbsp;|&nbsp; Lançamento Sky Light LED Mesh</div>
+    <div class="header-meta">
+      <div class="meta-pill"><span class="icon">📅</span> 19 a 26 de Junho de 2026</div>
+      <div class="meta-pill"><span class="icon">📍</span> 6 cidades · ~1.695 km</div>
+      <div class="meta-pill"><span class="icon">🎯</span> 5 eventos · 6 rádios · Casos reais</div>
+      <div class="meta-pill"><span class="icon">🚀</span> Base: Ilhéus, BA</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('rota', this)">🗺 Rota</button>
+    <button class="nav-btn" onclick="showSection('dias', this)">📅 Dia a Dia</button>
+    <button class="nav-btn" onclick="showSection('obstaculos', this)">⚠️ Obstáculos</button>
+    <button class="nav-btn" onclick="showSection('pautas', this)">🎙️ Pautas Rádio</button>
+    <button class="nav-btn" onclick="showSection('checklist', this)">✅ Checklist</button>
+    <button class="nav-btn" onclick="showSection('indicadores', this)">📊 Metas</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SEÇÃO: ROTA -->
+  <div class="section active" id="rota">
+
+    <div class="rota-total">
+      <div>
+        <div class="label">Percurso total estimado</div>
+        <div class="val">~1.695 km</div>
+      </div>
+      <div>
+        <div class="label">Saída</div>
+        <div style="font-size:18px;font-weight:700;color:white">Ilhéus, BA</div>
+      </div>
+      <div>
+        <div class="label">Cidades</div>
+        <div style="font-size:18px;font-weight:700;color:white">6 destinos</div>
+      </div>
+      <div>
+        <div class="label">Período</div>
+        <div style="font-size:18px;font-weight:700;color:white">19 – 26 Jun</div>
+      </div>
+    </div>
+
+    <div class="rota-grid">
+      <div class="rota-card">
+        <div class="rota-from">Trecho 1 — Saída</div>
+        <div class="rota-to">Ilhéus → Ibicuí</div>
+        <div class="rota-km">~230 km</div>
+        <div class="rota-time">⏱ ~3h de viagem</div>
+        <div class="rota-via">BR-415 + BR-116</div>
+      </div>
+      <div class="rota-card">
+        <div class="rota-from">Trecho 2</div>
+        <div class="rota-to">Ibicuí → V. da Conquista</div>
+        <div class="rota-km">~200 km</div>
+        <div class="rota-time">⏱ ~2h30 de viagem</div>
+        <div class="rota-via">BR-116</div>
+      </div>
+      <div class="rota-card">
+        <div class="rota-from">Trecho 3</div>
+        <div class="rota-to">V. Conquista → Jequié</div>
+        <div class="rota-km">~185 km</div>
+        <div class="rota-time">⏱ ~2h30 de viagem</div>
+        <div class="rota-via">BR-116</div>
+      </div>
+      <div class="rota-card">
+        <div class="rota-from">Trecho 4</div>
+        <div class="rota-to">Jequié → Itabuna</div>
+        <div class="rota-km">~220 km</div>
+        <div class="rota-time">⏱ ~3h de viagem</div>
+        <div class="rota-via">BR-116 + BR-101</div>
+      </div>
+      <div class="rota-card">
+        <div class="rota-from">Trecho 5</div>
+        <div class="rota-to">Itabuna → Salvador</div>
+        <div class="rota-km">~430 km</div>
+        <div class="rota-time">⏱ ~5h de viagem</div>
+        <div class="rota-via">BR-101 Norte</div>
+      </div>
+      <div class="rota-card">
+        <div class="rota-from">Trecho 6 — Retorno</div>
+        <div class="rota-to">Salvador → Itabuna</div>
+        <div class="rota-km">~430 km</div>
+        <div class="rota-time">⏱ ~5h de viagem</div>
+        <div class="rota-via">BR-101 Sul</div>
+      </div>
+    </div>
+
+    <div class="info-box blue" style="margin-top:0">
+      ⚡ <div><strong>Atenção trecho 6:</strong> Retorno Salvador → Itabuna no dia 26. Sair às 5h-6h para chegar a tempo do Itapedro. É o trecho mais crítico do roteiro.</div>
+    </div>
+
+  </div>
+
+  <!-- SEÇÃO: DIAS -->
+  <div class="section" id="dias">
+
+    <!-- DIA 19 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">19</div>
+        <div class="dia-info">
+          <div class="dia-date">Quinta-feira, 19 Jun</div>
+          <div class="dia-city">Ilhéus</div>
+          <div class="dia-event">🇧🇷 Jogo do Brasil + Lançamento dos Teasers</div>
+        </div>
+        <div class="dia-badge badge-night">Noite</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="turno">
+          <div class="turno-label">☀️ Manhã / Tarde</div>
+          <div class="atividade">
+            <div class="ativ-icon blvd">📱</div>
+            <div class="ativ-text"><strong>Publicar teasers BLVD:</strong> 1 story + 1 reels por conceito — fachada, arquitetura, wellness, pet lovers, uso misto. Agendar para sair ao longo do dia.</div>
+          </div>
+          <div class="atividade">
+            <div class="ativ-icon blvd">🎥</div>
+            <div class="ativ-text"><strong>Gravar chamada da turnê:</strong> Vídeo curto com camisas do BLVD anunciando as 6 cidades. Criar expectativa.</div>
+          </div>
+          <div class="atividade">
+            <div class="ativ-icon sky">🚁</div>
+            <div class="ativ-text"><strong>Conferir equipamentos Sky Light:</strong> Drone, painel LED, baterias reserva, carregadores, cabos. Tudo embalado para transporte.</div>
+          </div>
+          <div class="atividade">
+            <div class="ativ-icon alert">📋</div>
+            <div class="ativ-text"><strong>Submeter SARPAS</strong> para os dias 20, 21 e 22 (mínimo 72h de antecedência).</div>
+          </div>
+          <div class="atividade">
+            <div class="ativ-icon">🏨</div>
+            <div class="ativ-text"><strong>Confirmar reservas:</strong> Ibicuí (dia 20), VCA (dia 21), Jequié (dia 22).</div>
+          </div>
+          <div class="atividade">
+            <div class="ativ-icon">📻</div>
+            <div class="ativ-text"><strong>Contatar rádios de Ibicuí</strong> para entrevista na manhã do dia 20.</div>
+          </div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌙 Noite — Jogo do Brasil</div>
+          <div class="atividade">
+            <div class="ativ-icon sky">🛸</div>
+            <div class="ativ-text"><strong>Oportunidade de 1º voo Sky Light</strong> (se houver espaço aberto e SARPAS aprovado). Gerar primeiro conteúdo de voo para documentar o projeto.</div>
+          </div>
+          <div class="atividade">
+            <div class="ativ-icon">👕</div>
+            <div class="ativ-text">Usar camisas BLVD. Registrar tudo em vídeo — stories ao vivo.</div>
+          </div>
+        </div>
+        <div class="info-box">⚠️ <div>Trânsito congestionado durante o jogo. Evitar deslocamentos longos. <strong>Saída para Ibicuí: 5h-6h do dia 20.</strong></div></div>
+      </div>
+    </div>
+
+    <!-- DIA 20 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">20</div>
+        <div class="dia-info">
+          <div class="dia-date">Sexta-feira, 20 Jun</div>
+          <div class="dia-city">Ibicuí</div>
+          <div class="dia-event">🎉 TICOMIA — São João (começa ao meio-dia)</div>
+        </div>
+        <div class="dia-badge badge-day">Dia + Noite</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="info-box blue">📍 <div><strong>230 km de Ilhéus · ~3h</strong> — Sair às 5h-6h para chegar ~9h antes do início.</div></div>
+        <div class="turno">
+          <div class="turno-label">🌅 Chegada ~9h</div>
+          <div class="atividade"><div class="ativ-icon">🏨</div><div class="ativ-text">Check-in hotel. Café da manhã.</div></div>
+          <div class="atividade"><div class="ativ-icon">📻</div><div class="ativ-text"><strong>Entrevista na rádio local</strong> — Pauta BLVD + Sky Light. (ver seção Pautas)</div></div>
+          <div class="atividade"><div class="ativ-icon sky">🗺️</div><div class="ativ-text"><strong>Reconhecimento do local:</strong> mapear ponto de voo, verificar espaço aéreo, alinhar com organização do evento.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">☀️ Meio-dia — Início da festa</div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text"><strong>1º voo Sky Light:</strong> 16 minutos com vídeo institucional BLVD + chamada Sky Light. Gravar tudo.</div></div>
+          <div class="atividade"><div class="ativ-icon blvd">👕</div><div class="ativ-text">Circular com camisas BLVD, gerar curiosidade, abordar pessoas estratégicas.</div></div>
+          <div class="atividade"><div class="ativ-icon">🤝</div><div class="ativ-text">Identificar <strong>produtores do evento, expositores de marcas</strong> — potenciais clientes Sky Light.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌙 Tarde / Noite</div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text">2º voo (se condições favoráveis).</div></div>
+          <div class="atividade"><div class="ativ-icon">🎬</div><div class="ativ-text">Coletar depoimentos em vídeo de quem viu o painel. Ouro para o case.</div></div>
+          <div class="atividade"><div class="ativ-icon">🤝</div><div class="ativ-text">Networking com empresários e produtores culturais locais.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 21 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">21</div>
+        <div class="dia-info">
+          <div class="dia-date">Sábado, 21 Jun</div>
+          <div class="dia-city">Vitória da Conquista</div>
+          <div class="dia-event">🎆 São João de VCA</div>
+        </div>
+        <div class="dia-badge badge-night">Noite</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="info-box blue">📍 <div><strong>200 km de Ibicuí · ~2h30</strong> — Sair na manhã cedo. VCA tem boas emissoras locais para entrevista.</div></div>
+        <div class="turno">
+          <div class="turno-label">🌅 Manhã — chegada ~10h</div>
+          <div class="atividade"><div class="ativ-icon">🏨</div><div class="ativ-text">Check-in hotel.</div></div>
+          <div class="atividade"><div class="ativ-icon">📻</div><div class="ativ-text"><strong>Entrevista na rádio.</strong> VCA tem mercado forte — enfatizar potencial de investimento no BLVD para quem tem ligação com Ilhéus.</div></div>
+          <div class="atividade"><div class="ativ-icon sky">🗺️</div><div class="ativ-text">Reconhecimento parque/local da festa. Submeter SARPAS dia 23 se ainda não feito.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌆 Tarde</div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text"><strong>Ativação Sky Light</strong> no espaço público mais movimentado: praça central ou entrada do parque.</div></div>
+          <div class="atividade"><div class="ativ-icon">📱</div><div class="ativ-text">Stories ao vivo — cidade, painel voando, camiseta BLVD. Marcar localização.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌙 Noite — São João</div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text"><strong>Voo principal</strong> durante show/festa. Negociar posição privilegiada com organização.</div></div>
+          <div class="atividade"><div class="ativ-icon">🤝</div><div class="ativ-text"><strong>Networking estratégico:</strong> VCA tem perfil de investidores — potenciais compradores do BLVD.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 22 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">22</div>
+        <div class="dia-info">
+          <div class="dia-date">Domingo, 22 Jun</div>
+          <div class="dia-city">Jequié</div>
+          <div class="dia-event">🎆 São João de Jequié</div>
+        </div>
+        <div class="dia-badge badge-night">Noite</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="info-box blue">📍 <div><strong>185 km de VCA · ~2h30</strong> — 3ª noite consecutiva. Reservar manhã para descanso estratégico.</div></div>
+        <div class="turno">
+          <div class="turno-label">🌅 Manhã — chegada ~10h</div>
+          <div class="atividade"><div class="ativ-icon">🏨</div><div class="ativ-text">Check-in hotel. <strong>Descanso</strong> — 3ª noite seguida, ritmo pesado.</div></div>
+          <div class="atividade"><div class="ativ-icon">📻</div><div class="ativ-text">Entrevista na rádio local.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌆 Tarde</div>
+          <div class="atividade"><div class="ativ-icon sky">🗺️</div><div class="ativ-text">Reconhecimento e setup de voo.</div></div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text"><strong>Ativação Sky Light:</strong> vídeo BLVD + institucional Sky Light.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌙 Noite — São João</div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text">Voo no pico de público. Camisas BLVD.</div></div>
+          <div class="atividade"><div class="ativ-icon">🤝</div><div class="ativ-text"><strong>Prioridade:</strong> networking com produtores de eventos de Jequié — clientes recorrentes potenciais para a Sky Light.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 23 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">23</div>
+        <div class="dia-info">
+          <div class="dia-date">Segunda-feira, 23 Jun</div>
+          <div class="dia-city">Itabuna</div>
+          <div class="dia-event">🎶 Festa dos Amigos</div>
+        </div>
+        <div class="dia-badge badge-night">Noite</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="info-box blue">📍 <div><strong>220 km de Jequié · ~3h</strong> — Mercado prioritário. Contato com produtores do Itapedro é estratégico.</div></div>
+        <div class="turno">
+          <div class="turno-label">🌅 Manhã — chegada ~10h</div>
+          <div class="atividade"><div class="ativ-icon">😴</div><div class="ativ-text"><strong>Descanso</strong> — manhã mais tranquila, aproveite.</div></div>
+          <div class="atividade"><div class="ativ-icon">📻</div><div class="ativ-text">Entrevista na rádio de Itabuna.</div></div>
+          <div class="atividade"><div class="ativ-icon">🤝</div><div class="ativ-text"><strong>Reunião com produtores do Itapedro (dia 26):</strong> apresentar Sky Light + BLVD. Esta é uma das reuniões mais estratégicas da turnê — fecha o caso comercial do dia 26.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌆 Tarde</div>
+          <div class="atividade"><div class="ativ-icon sky">🗺️</div><div class="ativ-text">Reconhecimento Festa dos Amigos. Ativação Sky Light.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌙 Noite</div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text">Voo + networking. Público investidor de Itabuna tem forte conexão com Ilhéus — potenciais compradores BLVD.</div></div>
+        </div>
+        <div class="info-box">🗺️ <div>Deixar bagagem principal em Itabuna (hotel ou base). <strong>Sair para Salvador na manhã do dia 24.</strong></div></div>
+      </div>
+    </div>
+
+    <!-- DIA 24 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">24</div>
+        <div class="dia-info">
+          <div class="dia-date">Terça-feira, 24 Jun</div>
+          <div class="dia-city">Salvador</div>
+          <div class="dia-event">🏠 Verificar apartamento pessoal</div>
+        </div>
+        <div class="dia-badge badge-work">Operacional</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="info-box blue">📍 <div><strong>430 km de Itabuna · ~5h</strong> — Sair às 7h para chegar ~12h.</div></div>
+        <div class="turno">
+          <div class="turno-label">☀️ Tarde — chegada ~12h</div>
+          <div class="atividade"><div class="ativ-icon">🏠</div><div class="ativ-text"><strong>Verificar apartamento:</strong> status da montagem, resolver pendências.</div></div>
+          <div class="atividade"><div class="ativ-icon">😴</div><div class="ativ-text">Almoço e descanso — merecido após 4 noites seguidas de eventos.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌆 Tarde</div>
+          <div class="atividade"><div class="ativ-icon">📻</div><div class="ativ-text"><strong>Contatar rádios de Salvador</strong> para entrevista no dia 25 (antes do podcast).</div></div>
+          <div class="atividade"><div class="ativ-icon">🎙️</div><div class="ativ-text">Preparar pauta detalhada do podcast: contar a turnê, mostrar cases, apresentar BLVD e Sky Light.</div></div>
+          <div class="atividade"><div class="ativ-icon">📋</div><div class="ativ-text">Submeter SARPAS para o dia 26 (Itabuna/Itapedro).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIA 25 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">25</div>
+        <div class="dia-info">
+          <div class="dia-date">Quarta-feira, 25 Jun</div>
+          <div class="dia-city">Salvador</div>
+          <div class="dia-event">🎙️ Gravação de Podcast</div>
+        </div>
+        <div class="dia-badge badge-work">Conteúdo</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="turno">
+          <div class="turno-label">☀️ Manhã</div>
+          <div class="atividade"><div class="ativ-icon">📻</div><div class="ativ-text">Entrevista na rádio (se agendada no dia 24).</div></div>
+          <div class="atividade"><div class="ativ-icon">🎙️</div><div class="ativ-text">Preparação final para o podcast — separar vídeos dos voos, fotos das cidades, dados do BLVD.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌆 Tarde</div>
+          <div class="atividade"><div class="ativ-icon">🎙️</div><div class="ativ-text"><strong>Gravação do podcast:</strong> contar a turnê, apresentar o BLVD e a Sky Light, exibir cases dos voos. Usar imagens e vídeos das cidades para enriquecer o conteúdo.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌙 Noite</div>
+          <div class="atividade"><div class="ativ-icon">😴</div><div class="ativ-text">Descanso. Preparar logística para retorno a Itabuna no dia 26.</div></div>
+        </div>
+        <div class="info-box">⚠️ <div><strong>ATENÇÃO:</strong> Sair de Salvador às 5h-6h do dia 26 para chegar a tempo no Itapedro.</div></div>
+      </div>
+    </div>
+
+    <!-- DIA 26 -->
+    <div class="dia-card" onclick="toggleDia(this)">
+      <div class="dia-header">
+        <div class="dia-number">26</div>
+        <div class="dia-info">
+          <div class="dia-date">Quinta-feira, 26 Jun</div>
+          <div class="dia-city">Itabuna — ITAPEDRO</div>
+          <div class="dia-event">🎆 Encerramento da Turnê</div>
+        </div>
+        <div class="dia-badge badge-night">⭐ Evento Âncora</div>
+        <div class="dia-chevron">▾</div>
+      </div>
+      <div class="dia-body">
+        <div class="info-box blue">📍 <div><strong>430 km de Salvador · ~5h</strong> — Sair às 5h-6h. Chegada ~11h. Trecho mais crítico do roteiro.</div></div>
+        <div class="turno">
+          <div class="turno-label">☀️ Chegada ~11h</div>
+          <div class="atividade"><div class="ativ-icon">🤝</div><div class="ativ-text"><strong>Reunião final com produtores do Itapedro:</strong> apresentar proposta comercial Sky Light para contratação futura.</div></div>
+          <div class="atividade"><div class="ativ-icon sky">🗺️</div><div class="ativ-text">Setup de equipamento, reconhecimento de voo.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌆 Tarde</div>
+          <div class="atividade"><div class="ativ-icon">📻</div><div class="ativ-text">Entrevista na rádio (se não realizada no dia 23).</div></div>
+          <div class="atividade"><div class="ativ-icon">😴</div><div class="ativ-text">Descanso pré-evento.</div></div>
+        </div>
+        <div class="turno">
+          <div class="turno-label">🌙 Noite — Itapedro</div>
+          <div class="atividade"><div class="ativ-icon sky">🚁</div><div class="ativ-text"><strong>Voo mais elaborado da turnê</strong> — apresentação comercial formal da Sky Light ao produtor.</div></div>
+          <div class="atividade"><div class="ativ-icon">🎬</div><div class="ativ-text"><strong>Compilado de encerramento:</strong> reels mostrando todas as cidades, todos os voos. Publicar ainda na noite ou no dia seguinte.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dias -->
+
+  <!-- SEÇÃO: OBSTÁCULOS -->
+  <div class="section" id="obstaculos">
+
+    <div class="obst-card urgente" style="margin-bottom:20px">
+      <div class="obst-title"><span class="obst-icon">🔴</span> URGENTE — Resolver Hoje (15/06)</div>
+      <div class="obst-item">🏨 <strong>Reservar hospedagem</strong> em Ibicuí, VCA e Jequié. São João = lotação máxima. Cada dia que passa reduz opções e eleva preços.</div>
+      <div class="obst-item">📋 <strong>Submeter SARPAS</strong> para os dias 20, 21 e 22 agora. São necessárias 72h de antecedência mínimas. Sem autorização = sem voo.</div>
+      <div class="obst-item">📻 <strong>Contatar rádios de Ibicuí</strong> para entrevista na manhã do dia 20.</div>
+    </div>
+
+    <div class="obst-grid">
+      <div class="obst-card">
+        <div class="obst-title"><span class="obst-icon">⚖️</span> Regulatório</div>
+        <div class="obst-item"><strong>ANAC / SARPAS:</strong> Voos comerciais com drone exigem autorização prévia de 72h. Registrar em sarpas.decea.gov.br para cada cidade.</div>
+        <div class="obst-item"><strong>Seguro aeronave:</strong> Confirmar seguro de responsabilidade civil ativo para operações comerciais antes de partir.</div>
+        <div class="obst-item"><strong>Coordenação com eventos:</strong> Alguns eventos podem ter restrições de espaço aéreo próprias. Alinhar com organização com antecedência.</div>
+      </div>
+
+      <div class="obst-card">
+        <div class="obst-title"><span class="obst-icon">🌧️</span> Clima</div>
+        <div class="obst-item"><strong>Chuva e vento forte</strong> inviabilizam o voo. Junho no interior pode ter chuvas vespertinas/noturnas.</div>
+        <div class="obst-item"><strong>Plano B obrigatório:</strong> Ter sempre uma ativação em solo — display do painel + vídeos institucionais projetados em telão.</div>
+        <div class="obst-item"><strong>Verificar previsão</strong> para cada cidade no dia anterior. App: Climatempo ou Windy.</div>
+      </div>
+
+      <div class="obst-card">
+        <div class="obst-title"><span class="obst-icon">🚗</span> Logística de Transporte</div>
+        <div class="obst-item"><strong>Veículo adequado:</strong> O painel LED (até 15m) e o drone exigem pickup ou van. Confirmar veículo com capacidade de carga antes de partir.</div>
+        <div class="obst-item"><strong>Equipe mínima:</strong> Operar drone + gravar + fazer networking simultâneo exige pelo menos 3 pessoas (piloto + câmera + você).</div>
+        <div class="obst-item"><strong>Baterias e energia:</strong> Autonomia limitada. Mapear pontos de recarga em cada local (geradores de palcos, camarotes).</div>
+      </div>
+
+      <div class="obst-card">
+        <div class="obst-title"><span class="obst-icon">⏰</span> Agenda e Ritmo</div>
+        <div class="obst-item"><strong>Jogo do Brasil (dia 19):</strong> Trânsito congestionado à noite. Não agendar nada que exija deslocamento após o jogo.</div>
+        <div class="obst-item"><strong>Ticomia começa ao meio-dia:</strong> Única festa diurna. Chegar até as 9h. Sair de Ilhéus às 5h-6h.</div>
+        <div class="obst-item"><strong>Fadiga acumulada:</strong> 4 noites consecutivas de eventos (dias 20–23). Planejar manhãs leves para recuperação.</div>
+        <div class="obst-item"><strong>Dia 26 — retorno crítico:</strong> Salvador → Itabuna são 5h de viagem. Sair às 5h-6h para chegar antes do evento.</div>
+      </div>
+
+      <div class="obst-card">
+        <div class="obst-title"><span class="obst-icon">📸</span> Produção de Conteúdo</div>
+        <div class="obst-item"><strong>Produção em movimento:</strong> Editar e postar conteúdo enquanto viaja é cansativo. Definir quem é responsável pela edição/postagem diária.</div>
+        <div class="obst-item"><strong>Armazenamento:</strong> Garantir HD externo ou nuvem com espaço suficiente para vídeos de todos os voos.</div>
+        <div class="obst-item"><strong>Internet nas cidades menores:</strong> Ibicuí e Jequié podem ter conexão ruim. Ter chip com dados ou plano roaming robusto.</div>
+      </div>
+
+      <div class="obst-card">
+        <div class="obst-title"><span class="obst-icon">💼</span> Comercial</div>
+        <div class="obst-item"><strong>Apresentação Sky Light:</strong> Ter PDF + vídeo de demonstração de 2 min prontos para mostrar a possíveis clientes no smartphone.</div>
+        <div class="obst-item"><strong>Material BLVD:</strong> Ter QR code ou link de cadastro de interesse pronto para capturar leads durante a turnê.</div>
+        <div class="obst-item"><strong>Camisas:</strong> Calcular quantidade suficiente por cidade + extras para presentes estratégicos.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEÇÃO: PAUTAS RÁDIO -->
+  <div class="section" id="pautas">
+
+    <div class="pauta-tabs">
+      <button class="pauta-tab active" onclick="showPauta('blvd', this)">🏢 Pauta 1 — BLVD</button>
+      <button class="pauta-tab" onclick="showPauta('sky', this)">🚁 Pauta 2 — Sky Light</button>
+      <button class="pauta-tab" onclick="showPauta('combo', this)">⭐ Pauta Combinada (2 em 1)</button>
+    </div>
+
+    <div class="pauta-content active" id="pauta-blvd">
+      <div class="pauta-card">
+        <div class="pauta-title-box">
+          <span>Título sugerido para a entrevista</span>
+          "O empreendimento que vai mudar o boulevard de Ilhéus"
+        </div>
+        <h4 style="font-size:14px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600">Pontos de pauta</h4>
+        <div class="ponto">
+          <div class="ponto-num">1</div>
+          <div class="ponto-text"><strong>O que é o Boulevard:</strong> localização, contexto urbano, o que é o boulevard de Ilhéus hoje e o que ele vai se tornar.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">2</div>
+          <div class="ponto-text"><strong>Uso misto:</strong> por que escritórios + lojas + residências no mesmo espaço é o modelo que o mercado pede — e por que funciona especialmente em Ilhéus.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">3</div>
+          <div class="ponto-text"><strong>Conceito wellness e pet lovers:</strong> o empreendimento que respeita o estilo de vida moderno. Diferenciais de projeto.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">4</div>
+          <div class="ponto-text"><strong>Fase de pré-lançamento:</strong> por que é o melhor momento para investir — condições especiais, primeiros a ter acesso.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">5</div>
+          <div class="ponto-text"><strong>Almeida Carneiro:</strong> histórico, credibilidade, projetos realizados na região. Por que confiar.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">6</div>
+          <div class="ponto-text"><strong>Como se cadastrar</strong> e receber as novidades. Lançamento oficial em julho.</div>
+        </div>
+
+        <div class="gancho-box">
+          <div class="label">🎯 Gancho por cidade</div>
+          <p><strong>Interior (VCA, Jequié, Ibicuí):</strong> "Quem tem família em Ilhéus, quem quer diversificar patrimônio — o BLVD é uma oportunidade real."<br><br>
+          <strong>Itabuna:</strong> Proximidade com Ilhéus, mercado natural, público empresarial.<br><br>
+          <strong>Salvador:</strong> Perfil investidor sofisticado — enfatizar uso misto e potencial de rentabilidade.</p>
+        </div>
+
+        <div class="chamada-box">
+          <div class="label">📢 Chamada de encerramento sugerida</div>
+          <p>"O BLVD ainda está em pré-lançamento. Quem entrar agora entra nas melhores condições. Sigam nas redes e fiquem de olho — o lançamento oficial acontece em julho."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pauta-content" id="pauta-sky">
+      <div class="pauta-card">
+        <div class="pauta-title-box">
+          <span>Título sugerido para a entrevista</span>
+          "Publicidade aérea com drone chega ao interior da Bahia"
+        </div>
+        <h4 style="font-size:14px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600">Pontos de pauta</h4>
+        <div class="ponto">
+          <div class="ponto-num">1</div>
+          <div class="ponto-text"><strong>O que é a Sky Light:</strong> empresa de mídia aérea com drone + painel LED de até 15 metros de altura.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">2</div>
+          <div class="ponto-text"><strong>Como funciona na prática:</strong> o drone sobe com o painel, voa por 16 minutos, exibe vídeo institucional ou publicidade. Impacto visual inédito.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">3</div>
+          <div class="ponto-text"><strong>Por que é novidade:</strong> ainda praticamente inexistente no interior do Nordeste. Quem contratar agora terá vantagem competitiva e preços de lançamento.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">4</div>
+          <div class="ponto-text"><strong>Mercado-alvo:</strong> festas, eventos, lançamentos, campanhas políticas, inaugurações, shows, feiras.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">5</div>
+          <div class="ponto-text"><strong>O que estão fazendo agora:</strong> turnê por 6 cidades do São João para gerar cases reais e apresentar o produto ao mercado baiano.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">6</div>
+          <div class="ponto-text"><strong>Como contratar:</strong> deixar contato para produtores de eventos, prefeituras, marcas regionais.</div>
+        </div>
+
+        <div class="gancho-box">
+          <div class="label">🎯 Gancho local para cada cidade</div>
+          <p>Anunciar que o painel vai voar <em>naquela cidade</em> durante o evento — criar expectativa e curiosidade antes do voo. "Mais tarde hoje, durante o São João, vocês vão ver algo que nunca viram por aqui."</p>
+        </div>
+
+        <div class="chamada-box">
+          <div class="label">📢 Chamada de encerramento sugerida</div>
+          <p>"Produtores de eventos, marcas locais — essa é a oportunidade de entrar cedo numa tecnologia que vai dominar os eventos nos próximos anos. Entre em contato, vamos conversar."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pauta-content" id="pauta-combo">
+      <div class="pauta-card">
+        <div class="pauta-title-box">
+          <span>Posicionamento — entrevista única, 2 em 1</span>
+          "Empreendedor baiano que une imobiliário e inovação tecnológica"
+        </div>
+        <p style="font-size:14px;color:#4a5568;margin-bottom:20px;line-height:1.7">A <strong>turnê ela mesma é a notícia.</strong> Um empresário que está percorrendo 6 cidades do São João com dois projetos em paralelo — um empreendimento imobiliário inovador e uma tecnologia de publicidade aérea inédita na região.</p>
+
+        <h4 style="font-size:14px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-weight:600">Roteiro sugerido da entrevista</h4>
+        <div class="ponto">
+          <div class="ponto-num">1</div>
+          <div class="ponto-text"><strong>Apresentação pessoal + Almeida Carneiro:</strong> quem é, de onde vem, o que a empresa representa para a região.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">2</div>
+          <div class="ponto-text"><strong>O BLVD:</strong> o que é, por que é diferente, por que agora, e por que a turnê de pré-lançamento.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">3</div>
+          <div class="ponto-text"><strong>A Sky Light:</strong> como surgiu a ideia, o que é, como funciona, por que o São João foi escolhido para o lançamento.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">4</div>
+          <div class="ponto-text"><strong>Demonstração ao vivo:</strong> anunciar que o painel vai voar na cidade mais tarde — criar suspense e convite para o evento.</div>
+        </div>
+        <div class="ponto">
+          <div class="ponto-num">5</div>
+          <div class="ponto-text"><strong>Convite duplo:</strong> para o público em geral (ver o voo + conhecer o BLVD) e para investidores e empresários (oportunidade de negócio nos dois projetos).</div>
+        </div>
+
+        <div class="chamada-box">
+          <div class="label">📢 Chamada de encerramento</div>
+          <p>"Hoje à noite você vai ver algo diferente no céu de [cidade]. E se você é investidor ou empresário, quero conversar com você — tenho dois projetos que podem ser muito interessantes. Me procura nas redes."</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEÇÃO: CHECKLIST -->
+  <div class="section" id="checklist">
+
+    <div class="check-section">
+      <div class="check-header">
+        <h3>Hoje — 15/06 (URGENTE)</h3>
+        <span class="check-tag tag-urgent">🔴 Urgente</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Reservar hospedagem: Ibicuí (dia 20), VCA (dia 21), Jequié (dia 22)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Submeter SARPAS para os dias 20, 21 e 22 em sarpas.decea.gov.br</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Contatar rádios de Ibicuí para entrevista na manhã do dia 20</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Confirmar seguro de responsabilidade civil do drone para operações comerciais</div></div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-header">
+        <h3>Até dia 18/06</h3>
+        <span class="check-tag tag-normal">🔵 Antes da partida</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Contatar rádios de VCA, Jequié, Itabuna e Salvador</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Confirmar equipe de operação: piloto drone + câmera (mínimo 3 pessoas)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Confirmar veículo com capacidade de carga (pickup ou van) para o painel LED</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Preparar e separar kits de camisas BLVD por cidade + extras</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Gravar teaser da turnê com camisas BLVD (publicar dia 19)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Preparar apresentação comercial Sky Light (PDF + vídeo de 2 min)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Preparar QR code ou link de cadastro de interesse no BLVD</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Carregar todas as baterias do drone e comprar baterias reserva</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Preparar plano B para voo em caso de chuva (display em solo + vídeo)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Testar chip de dados / garantir internet nas cidades menores</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">HD externo ou nuvem com espaço para vídeos de todos os voos</div></div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-header">
+        <h3>Produzir em cada cidade</h3>
+        <span class="check-tag tag-normal">📸 Conteúdo</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Story de chegada com geolocalização da cidade</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Vídeo do voo: horizontal (YouTube/LinkedIn) + vertical (Reels/TikTok)</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Depoimento em vídeo de quem viu o painel voar</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Foto com camisa BLVD no local do evento</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Clipe rápido do networking / reuniões pós-evento</div></div>
+    </div>
+
+  </div>
+
+  <!-- SEÇÃO: INDICADORES -->
+  <div class="section" id="indicadores">
+
+    <div class="ind-grid">
+      <div class="ind-card">
+        <div class="ind-num">6</div>
+        <div class="ind-label">Voos Sky Light</div>
+        <div class="ind-meta">Meta: mínimo 5 de 6</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-num">6</div>
+        <div class="ind-label">Entrevistas em rádio</div>
+        <div class="ind-meta">Meta: 1 por cidade</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-num">3</div>
+        <div class="ind-label">Propostas Sky Light</div>
+        <div class="ind-meta">Enviar até 30/06</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-num">6</div>
+        <div class="ind-label">Vídeos de voo</div>
+        <div class="ind-meta">1 por cidade + reels final</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:700;color:var(--navy-dark);margin-bottom:16px">Estimativa de Custos</h3>
+    <table class="fin-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Estimativa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hospedagem — 4 noites (Ibicuí, VCA, Jequié, Itabuna)</td>
+          <td>R$ 800 – 1.600</td>
+        </tr>
+        <tr>
+          <td>Combustível (~1.700 km)</td>
+          <td>R$ 600 – 800</td>
+        </tr>
+        <tr>
+          <td>Alimentação (8 dias)</td>
+          <td>R$ 400 – 600</td>
+        </tr>
+        <tr>
+          <td>Entradas / festas (5 eventos)</td>
+          <td>R$ 500 – 1.000</td>
+        </tr>
+        <tr>
+          <td>Imprevistos (20%)</td>
+          <td>R$ 500</td>
+        </tr>
+        <tr>
+          <td><strong>TOTAL ESTIMADO</strong></td>
+          <td><strong>R$ 2.800 – 4.500</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--gray);margin-top:10px">* Custos de equipamento drone/LED não incluídos (investimento da Sky Light dividido entre os sócios).</p>
+
+  </div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  Gerado em 15/06/2026 &nbsp;·&nbsp; <strong>Almeida Carneiro</strong> &nbsp;·&nbsp; <strong>Sky Light LED Mesh</strong> &nbsp;·&nbsp; Uso interno — não compartilhar
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleDia(card) {
+    card.classList.toggle('open');
+  }
+
+  function showPauta(id, btn) {
+    document.querySelectorAll('.pauta-content').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.pauta-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('pauta-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    item.querySelector('.check-box').classList.toggle('checked');
+  }
+</script>
+
+</body>
+</html>
